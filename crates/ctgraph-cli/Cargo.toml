@@ -1,0 +1,15 @@
+[package]
+name = "ctgraph-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "TIME-SWAP .CTgraph CLI application"
+
+[[bin]]
+name = "ctgraph"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+ctgraph-core = { path = "../ctgraph-core" }
+serde_json.workspace = true

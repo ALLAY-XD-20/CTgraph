@@ -1,0 +1,45 @@
+name: TIME-SWAP Security & Test CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python-and-web-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Generate cross-language vectors
+        run: python3 tests/vectors/generate_vectors.py
+      - name: Run Python SDK, security, recovery, and web tests
+        run: PYTHONPATH=sdk/python python3 -m unittest discover -s tests -p "test_*.py" -v
+      - name: Run benchmarks
+        run: PYTHONPATH=sdk/python python3 tests/benchmark.py
+
+  rust-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Cargo test workspace
+        run: cargo test --workspace
+      - name: Generate SBOM & cargo metadata check
+        run: cargo metadata --format-version 1 > sbom-rust.json
+
+  nodejs-sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build and test Node.js SDK
+        working-directory: sdk/nodejs
+        run: |
+          npm ci
+          npm run build
+          npm test

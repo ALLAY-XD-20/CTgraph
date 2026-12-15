@@ -1,0 +1,53 @@
+{
+  "dek_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "container_id_uuid": "11111111-2222-4333-8444-555555555555",
+  "chunk_key_v1_f1_c1_aes_hex": "acb1a2abb5bd111eeedf0213157e97e52ab87f8f6e769dda4389249ca3c3a41c",
+  "meta_key_v1_hex": "96a6a12fab0832a8d3c9b3094f76227a4b64f62fc2e540093d72085d535f1480",
+  "nonce12_hex": "000102030405060708090a0b",
+  "nonce24_hex": "000102030405060708090a0b0c0d0e0f1011121314151617",
+  "aad_hex": "435447524150482d4b41542d414144",
+  "plaintext_hex": "54494d452d535741502063726f73732d6c616e67756167652064657465726d696e697374696320766563746f72",
+  "ct_aes256_gcm_hex": "81e6934321560bc45df28dd8eee6b8502321415260a0903e301da5ad1f61821eaac03083e0f4371acde0ff0d1a160e4196a32c71af34b029c0176dcff7",
+  "ct_chacha20_poly1305_hex": "c0fa6df036fb72cfefd19a38a33d00134d1c7112bdf3ea6c45b0c9a5f625f12d9a44436419b5c163aea917816dd3186474349d1897014ed333131eee37",
+  "ct_xchacha20_poly1305_hex": "dde9d4777d7737675278e38b1cbc51812b1b93f66cfa0deb99e5e9678eef0b31d6ea005828280e0d324e233790046c99f1b1c620ff8f18a1bac1711d8f",
+  "merkle_root_hex": "faa11d4f458e9eaeefff28481169810a722afe57be9db7f89afd3eace66d4bc7",
+  "sample_container_manifest": {
+    "format_version": "1.0",
+    "container_id": "cd977db3-b071-42cf-945a-5e6d93c8b5c1",
+    "created_at": "2026-12-15T04:35:52.045359Z",
+    "updated_at": "2026-12-15T04:35:52.045359Z",
+    "active_key_version": 1,
+    "cipher": "aes-256-gcm",
+    "cipher_id": 1,
+    "kem_mode": "hybrid-x25519-mlkem768",
+    "chunk_size": 1024,
+    "erasure_coding": {
+      "data_shards": 4,
+      "parity_shards": 2
+    },
+    "recipient_fingerprint": "79b85f2cb0ac8bb0169b71184691c6730c68fe0de8d265d020cc5e53d4266f58",
+    "signing_key_fingerprint": "79b85f2cb0ac8bb0169b71184691c6730c68fe0de8d265d020cc5e53d4266f58",
+    "rotation_policy": {
+      "interval_seconds": 900,
+      "time_based_enabled": true,
+      "event_based_enabled": true,
+      "recovery_mode": "authenticated",
+      "key_versions_enabled": true,
+      "audit_records_enabled": true
+    },
+    "file_count": 1,
+    "chunk_count": 1,
+    "parity_count": 2,
+    "integrity_root_sha256": "d76e7def70e1576af67600103cdc29dab53f3ed5b1cf6c06de3291e58be697e0"
+  },
+  "sample_public_key": {
+    "format_version": 1,
+    "key_id": "vector-test",
+    "fingerprint": "79b85f2cb0ac8bb0169b71184691c6730c68fe0de8d265d020cc5e53d4266f58",
+    "created_at": "2026-12-15T04:35:52.034744Z",
+    "ed25519_pub_b64": "+PWI8fiHQktZ3cPu/L1na7M/ykZsfK06FNgLpaYisr8=",
+    "x25519_pub_b64": "AXHbMPVcHxV5cP8YYf2OgIgovNh1IQVWJG+Kot6pDmU=",
+    "mlkem768_pub_b64": "BgRZLlDDPOGwU0GqrEHHnGp7eiDCvkW2eAkK+zuEOiLK2gWNpfZQpGpYg2tgo2itDgDGrVmSJ3KwglxlM0uyjQTF1AJju6cSlEde33ybwgGhpPMPkhqNb+dAglUb/+I6FVSrydyiA7p1MKOXVERgCONhrJV33TsfTGGtSBlFkRwnwTdYYfcEFyxCXxC62glMq0UPweUzxWeIUGAkvWRsnsBP3JrOUCkjzcIVx3sfQQEMXMQlmPrOYdtG8gU35YIl8JljT6tdfsKiFQsm1BNNcmEpAXgE0ejBQyil0vSXApAzVpFhdlvAbcRAegQ0OUeYQwaha4F394x2yOKtrud3ektBVtl1SBEPA3Zcm/FdkfcxVvlK5koEfKxv+cgttiWdadHIjjFZavSuetNZlWWSLYrISaOZentgX8SEaUeonaFU5YtoxzFibpsL7rfAtvGAYjGouGkJUcKRDRrLabWm2HddKCMMJ0JrEMsQNhFkUYAHkCiszBUnqAd1uiOtrkPIeJVZdnKzyes+pAzDOrzJcXMw7dSLLHAiPVy2w0pS0EQ7Z2ROu0B6HVtwCVAdV4hM/cJ0VgPG/xs/jvy5blkxtyRuRyNQ2XfKs3UdbOWzGZA4DyLOuUBVW5hguZHLrqk/BUIakTOGHfSGvtzFsTMyCck+bfwmTRw9XQkS3lwrBmZ+cjPLBpYo5Hcnldq3YRnI4lskxZurYiITzOEFZgZAlakuDYmcxINhuVOm8uoFQkIMZPOk3WQf+jQyrUJNb4lan8g0Qjxu+8dJ1pxg1dgWMqJsFDAy2gRi81IAC8FUaChFKMLPoBB1VFPKQ3o4HWJnmRphYFDHJlBjsWM8uAYsQBEmtce0UUB100p7QzqsIpw7hSJkfGoAN+qyySpXRJpzdlo0JrSZomAPcdWQ5bSGMXQsHbdknQnNgUO+qjIH3VZJJrKMZ0eXOTBWBbRJxxGaveA5MnK7oEWkAcR95VifXqEt74emNJh65vwsLVNIonEV/5OPVdpR1ma2f6KO6vY8gFZw/hxrz6ciyYFEpXaV9nciZJlXuIY9Hqt5K0S+eWmjO6WtGMym9tF1FDmta7yLQLhJ8Ex9d5lbB1FSfxkg4OliI8MVbRG6p1aGs5xeW/J3v2hEjyo6IYYPu2NuuYG/t2NNM0ifW0wmvseoOkmQFNHAwSsKg4RehLDFSYFaPKcrg8Gl1ElGvrcZZTAIhrJlqwCc88oyGtBlk3QSpwA8thWg7fJLd4UUemAXPmF5nRVqHmq+FfCnH2rIrTUncLyKDJyeNakfYWRxO9V78KymTaQqoeq3uIxDgtMD8mI3ZVB49LOZBmiQwEcUtamB6fOlTzS5sWtbsPw7WWa0VBsX5Xkm5wVCbZSWEcET14su96wZuglmfTt+rsaTALVT+1aMZgERHHm96RFNIUw+lVmwMVHJoJjPYum2kKS7mMx+NXGcufAB7DtkqPsbNPevaxnCh5qcmrG0EoAoepi08iQOt7YSRIGqhIJng+QFPIMRN0dGOCASAiMq0/YtxOG6eXBzV7aaAigyf2Ik6FOzBNjPaOZIhkYJ4jauzj39VOqrBvw=",
+    "rsa4096_spki_pem": null
+  }
+}

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Rust
+target/
+
+# Node.js
+node_modules/
+sdk/nodejs/dist/
+
+# Runtime data, keys, and local seals (never commit secrets!)
+data/
+quarantine/
+*.priv.enc.json
+*.seal.key
+*.reg.tmp
+*.journal.tmp
+*.CTgraph.tmp
+*.CTgraph.rotate.tmp
+*.db

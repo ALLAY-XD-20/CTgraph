@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIME-SWAP · .CTgraph Security Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">TIME-SWAP <span class="tag">.CTgraph</span></div>
+    <div id="session-status" class="status-pill">Signed out</div>
+  </header>
+
+  <main class="grid">
+    <section class="card" id="auth-card">
+      <h2>Account Access</h2>
+      <p class="muted">Zero-knowledge server: private keys and plaintext files never leave your device.</p>
+      <div class="form-row">
+        <input id="username" type="text" placeholder="Username (min 3 chars)" autocomplete="username" />
+        <input id="password" type="password" placeholder="Password (min 10 chars)" autocomplete="current-password" />
+      </div>
+      <div class="btn-row">
+        <button id="btn-login" type="button">Sign In</button>
+        <button id="btn-register" type="button" class="secondary">Register</button>
+        <button id="btn-logout" type="button" class="secondary">Sign Out</button>
+      </div>
+      <div id="auth-msg" class="msg"></div>
+    </section>
+
+    <section class="card">
+      <h2>Client-Side WebCrypto Encryptor</h2>
+      <p class="muted">Encrypts locally with browser <code>crypto.subtle</code> AES-256-GCM before upload.</p>
+      <input id="local-file" type="file" />
+      <button id="btn-client-encrypt" type="button">Encrypt Locally (AES-256-GCM)</button>
+      <pre id="client-encrypt-out" class="mono-box"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Public-Key &amp; Device Management</h2>
+      <textarea id="pubkey-json" rows="4" placeholder="Paste PublicKeyBundle JSON (never paste private keys)"></textarea>
+      <button id="btn-reg-key" type="button">Register Public Key</button>
+      <div class="form-row">
+        <input id="device-name" type="text" placeholder="Device name" />
+        <input id="device-platform" type="text" placeholder="Platform (linux/windows/macos/ios/android)" />
+      </div>
+      <button id="btn-reg-device" type="button">Register Device</button>
+      <div id="keys-list" class="list-box"></div>
+    </section>
+
+    <section class="card">
+      <h2>.CTgraph Public Container Inspector</h2>
+      <p class="muted">Public-key-only mode: inspects manifest, Merkle tree, and signatures without decrypting.</p>
+      <input id="ctgraph-file" type="file" accept=".CTgraph" />
+      <div class="btn-row">
+        <button id="btn-inspect" type="button">Inspect &amp; Verify Container</button>
+        <button id="btn-anticlone" type="button" class="secondary">Run Anti-Clone Check</button>
+      </div>
+      <pre id="inspect-out" class="mono-box"></pre>
+    </section>
+
+    <section class="card wide">
+      <h2>Containers, Key Versions &amp; Recovery Status</h2>
+      <div id="containers-table"></div>
+    </section>
+
+    <section class="card wide">
+      <h2>Audit History (Secrets Redacted)</h2>
+      <div id="audit-table"></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

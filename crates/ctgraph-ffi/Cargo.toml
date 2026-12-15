@@ -1,0 +1,13 @@
+[package]
+name = "ctgraph-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "C ABI FFI bindings for TIME-SWAP .CTgraph core engine"
+
+[lib]
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+ctgraph-core = { path = "../ctgraph-core" }
+serde_json.workspace = true

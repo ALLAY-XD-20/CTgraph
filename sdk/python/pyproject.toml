@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "timeswap-ctgraph"
+version = "0.1.0"
+description = "TIME-SWAP .CTgraph Python SDK powered by OpenSSL 3.5 / Rust FFI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0 OR MIT" }
+dependencies = []
+
+[project.scripts]
+ctgraph-py = "timeswap_ctgraph.cli:main"
