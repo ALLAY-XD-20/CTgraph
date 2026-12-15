@@ -26,6 +26,7 @@ TIME-SWAP uses established cryptographic standards and does not claim to be unbr
 - License: [LICENSE](LICENSE) (MIT)
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Code of Conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- Accessibility: [ACCESSIBILITY.md](ACCESSIBILITY.md)
 
 ## Contributors
 - [@ALLAY-XD-20](https://github.com/ALLAY-XD-20)
