@@ -4,9 +4,19 @@
   "description": "TIME-SWAP .CTgraph TypeScript / Node.js SDK",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ALLAY-XD-20/CTgraph.git",
+    "directory": "sdk/nodejs"
+  },
   "license": "Apache-2.0 OR MIT",
   "scripts": {
     "build": "tsc",
+    "prepublishOnly": "npm run build",
     "test": "node --test dist/test.js"
   },
   "dependencies": {

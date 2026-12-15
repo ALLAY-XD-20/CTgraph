@@ -1,0 +1,49 @@
+name: Publish Python (PyPI) & Node.js (npm) SDKs
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  publish-pypi:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run security tests
+        run: PYTHONPATH=sdk/python python3 -m unittest discover -s tests -p "test_*.py" -v
+      - name: Build Python sdist and wheel
+        working-directory: sdk/python
+        run: |
+          python3 -m pip install --upgrade build
+          python3 -m build
+      - name: Publish to PyPI (OIDC Trusted Publishing or PYPI_API_TOKEN)
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: sdk/python/dist/
+
+  publish-npm:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      - name: Build, test, and publish npm package
+        working-directory: sdk/nodejs
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          npm ci
+          npm run build
+          npm test
+          npm publish --access public
