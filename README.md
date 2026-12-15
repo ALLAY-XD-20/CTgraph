@@ -20,5 +20,13 @@ PYTHONPATH=sdk/python python3 -m unittest discover -s tests -p "test_*.py" -v
 PYTHONPATH=sdk/python python3 tests/benchmark.py
 ```
 
-## Security Notice
-TIME-SWAP uses established cryptographic standards and does not claim to be unbreakable or vulnerability-free. See [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) and [docs/SECURITY_AUDIT_CHECKLIST.md](docs/SECURITY_AUDIT_CHECKLIST.md).
+## Security & Community
+TIME-SWAP uses established cryptographic standards and does not claim to be unbreakable or vulnerability-free. See [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md), [docs/ANTI_CLONE_PROTECTION.md](docs/ANTI_CLONE_PROTECTION.md), [docs/SECURITY_AUDIT_CHECKLIST.md](docs/SECURITY_AUDIT_CHECKLIST.md), and [SECURITY.md](SECURITY.md).
+
+- License: [LICENSE](LICENSE) (MIT)
+- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Code of Conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+
+## Contributors
+- [@ALLAY-XD-20](https://github.com/ALLAY-XD-20)
+- [@Its2Pawan](https://github.com/Its2Pawan)
